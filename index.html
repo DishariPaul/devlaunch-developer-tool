@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevLaunch — Developer Toolkit</title>
+<link rel="stylesheet" href="./style.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hamburger -->
+    <button id="hamburger" onclick="toggleSidebar()">☰</button>
+    <div id="overlay" onclick="toggleSidebar()"></div>
+    
+    <!-- Sidebar -->
+    <aside id="sidebar">
+    <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <div>
+        <div class="logo-text">DevLaunch</div>
+        <div class="logo-sub">v1.0.0</div>
+        </div>
+    </div>
+    <nav>
+        <div class="nav-section">
+        <div class="nav-label">Tools</div>
+        <button class="nav-btn active" onclick="showSection('tools-home')">
+            <span class="icon">🧰</span> Developer Tools
+        </button>
+        <button class="nav-btn" onclick="showSection('color')">
+            <span class="icon">🎨</span> Color Palette
+        </button>
+        <button class="nav-btn" onclick="showSection('gradient')">
+            <span class="icon">🌈</span> Gradient Gen
+        </button>
+        <button class="nav-btn" onclick="showSection('shadow')">
+            <span class="icon">🔲</span> Box Shadow
+        </button>
+        <button class="nav-btn" onclick="showSection('password')">
+            <span class="icon">🔑</span> Password Gen
+        </button>
+        </div>
+        <div class="nav-section">
+        <div class="nav-label">Resources</div>
+        <button class="nav-btn" onclick="showSection('prompts')">
+            <span class="icon">💡</span> AI Prompt Library
+        </button>
+        <button class="nav-btn" onclick="showSection('snippets')">
+            <span class="icon">📋</span> Code Snippets
+        </button>
+        </div>
+        <div class="nav-section">
+        <div class="nav-label">Saved</div>
+        <button class="nav-btn" onclick="showSection('favorites')">
+            <span class="icon">⭐</span> Favorites
+        </button>
+        </div>
+    </nav>
+    <div class="sidebar-footer">
+        <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="theme-icon">☀️</span>
+        <span id="theme-label">Light Mode</span>
+        </button>
+    </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main id="main">
+    
+    <!-- ── TOOLS HOME ── -->
+    <section id="sec-tools-home" class="section active">
+    
+        <!-- Hero Banner -->
+        <div class="home-hero">
+        <div class="home-hero-text">
+            <div class="home-eyebrow">⚡ Your Developer Workspace</div>
+            <h1 class="home-headline">Build faster.<br>Ship smarter.</h1>
+            <p class="home-desc">All the micro-tools you reach for every day — colors, gradients, shadows, passwords, prompts, and code snippets — unified in one clean dashboard.</p>
+            <div class="home-stats">
+            <div class="home-stat"><span class="home-stat-n">4</span><span class="home-stat-l">Tools</span></div>
+            <div class="home-stat-divider"></div>
+            <div class="home-stat"><span class="home-stat-n">15</span><span class="home-stat-l">Prompts</span></div>
+            <div class="home-stat-divider"></div>
+            <div class="home-stat"><span class="home-stat-n">8</span><span class="home-stat-l">Snippets</span></div>
+            </div>
+        </div>
+        <div class="home-hero-visual" aria-hidden="true">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+            <div class="hero-code-block">
+            <span style="color:#546e7a">/* DevLaunch */</span><br>
+            <span style="color:#c792ea">const</span> <span style="color:#82aaff">palette</span> = <span style="color:#c3e88d">"#00e5ff"</span>;<br>
+            <span style="color:#c792ea">const</span> <span style="color:#82aaff">shadow</span> = <span style="color:#f78c6c">generate</span>();<br>
+            <span style="color:#c792ea">export</span> { <span style="color:#82aaff">everything</span> };
+            </div>
+        </div>
+        </div>
+    
+        <!-- Tools Grid -->
+        <div class="home-section-label">Developer Tools</div>
+        <div class="home-tools-grid">
+    
+        <div class="home-tool-card htc-color" onclick="showSection('color')">
+            <div class="htc-glow"></div>
+            <div class="htc-icon">🎨</div>
+            <div class="htc-body">
+            <div class="htc-title">Color Palette</div>
+            <div class="htc-desc">Generate harmonious palettes from any seed color. Analogous, triadic, complementary & more.</div>
+            <div class="htc-tags"><span>analogous</span><span>hex</span><span>hsl</span></div>
+            </div>
+            <div class="htc-arrow">→</div>
+        </div>
+    
+        <div class="home-tool-card htc-gradient" onclick="showSection('gradient')">
+            <div class="htc-glow"></div>
+            <div class="htc-icon">🌈</div>
+            <div class="htc-body">
+            <div class="htc-title">CSS Gradient</div>
+            <div class="htc-desc">Live linear, radial & conic gradients with multi-stop control and instant CSS output.</div>
+            <div class="htc-tags"><span>linear</span><span>radial</span><span>conic</span></div>
+            </div>
+            <div class="htc-arrow">→</div>
+        </div>
+    
+        <div class="home-tool-card htc-shadow" onclick="showSection('shadow')">
+            <div class="htc-glow"></div>
+            <div class="htc-icon">🔲</div>
+            <div class="htc-body">
+            <div class="htc-title">Box Shadow</div>
+            <div class="htc-desc">Fine-tune offset, blur, spread and opacity with real-time preview on a live element.</div>
+            <div class="htc-tags"><span>inset</span><span>rgba</span><span>layers</span></div>
+            </div>
+            <div class="htc-arrow">→</div>
+        </div>
+    
+        <div class="home-tool-card htc-password" onclick="showSection('password')">
+            <div class="htc-glow"></div>
+            <div class="htc-icon">🔑</div>
+            <div class="htc-body">
+            <div class="htc-title">Password Gen</div>
+            <div class="htc-desc">Crypto-secure passwords with charset controls, strength meter, and one-click copy.</div>
+            <div class="htc-tags"><span>crypto</span><span>strong</span><span>custom</span></div>
+            </div>
+            <div class="htc-arrow">→</div>
+        </div>
+    
+        </div>
+    
+        <!-- Resources Row -->
+        <!-- <div class="home-section-label" style="margin-top:32px;">Resources</div>
+        <div class="home-resources-row">
+        <div class="home-res-card" onclick="showSection('prompts')">
+            <div class="home-res-icon" style="background:linear-gradient(135deg,rgba(191,90,242,.15),rgba(191,90,242,.05));border-color:rgba(191,90,242,.2);">💡</div>
+            <div>
+            <div class="home-res-title">AI Prompt Library</div>
+            <div class="home-res-desc">15 curated prompts across 7 categories — search, filter, copy instantly.</div>
+            </div>
+            <span class="home-res-badge" style="color:#bf5af2;background:rgba(191,90,242,.1);border-color:rgba(191,90,242,.2);">15 prompts</span>
+        </div>
+        <div class="home-res-card" onclick="showSection('snippets')">
+            <div class="home-res-icon" style="background:linear-gradient(135deg,rgba(48,209,88,.15),rgba(48,209,88,.05));border-color:rgba(48,209,88,.2);">📋</div>
+            <div>
+            <div class="home-res-title">Code Snippets</div>
+            <div class="home-res-desc">Battle-tested JS, CSS & React patterns ready to paste into any project.</div>
+            </div>
+            <span class="home-res-badge" style="color:#30d158;background:rgba(48,209,88,.1);border-color:rgba(48,209,88,.2);">8 snippets</span>
+        </div>
+        <div class="home-res-card" onclick="showSection('favorites')">
+            <div class="home-res-icon" style="background:linear-gradient(135deg,rgba(255,204,0,.15),rgba(255,204,0,.05));border-color:rgba(255,204,0,.2);">⭐</div>
+            <div>
+            <div class="home-res-title">Favorites</div>
+            <div class="home-res-desc">Your saved prompts & snippets, persisted across sessions with localStorage.</div>
+            </div>
+            <span class="home-res-badge" style="color:#ffcc00;background:rgba(255,204,0,.1);border-color:rgba(255,204,0,.2);" id="home-fav-count">0 saved</span>
+        </div>
+        </div> -->
+    
+    </section>
+    
+    <!-- ── COLOR PALETTE ── -->
+    <section id="sec-color" class="section">
+        <div class="page-header">
+        <div>
+            <div class="page-title">Color Palette Generator</div>
+            <div class="page-subtitle">// click any swatch to copy hex</div>
+        </div>
+        </div>
+        <div class="card section-inner">
+        <div class="control-row">
+            <div class="control-group">
+            <label>Seed Color</label>
+            <div class="flex-row">
+                <input type="color" id="seed-color" value="#00e5ff" oninput="generatePalette()">
+                <input type="text" id="seed-hex" value="#00e5ff" style="flex:1;" oninput="syncColorFromText()">
+            </div>
+            </div>
+            <div class="control-group">
+            <label>Scheme</label>
+            <select id="palette-type" onchange="generatePalette()">
+                <option value="analogous">Analogous</option>
+                <option value="complementary">Complementary</option>
+                <option value="triadic">Triadic</option>
+                <option value="tetradic">Tetradic</option>
+                <option value="monochromatic">Monochromatic</option>
+            </select>
+            </div>
+            <button class="btn btn-primary" onclick="generatePalette()">Generate</button>
+        </div>
+        <div id="palette-display"></div>
+        <div id="palette-codes" class="palette-codes"></div>
+        </div>
+    </section>
+    
+    <!-- ── GRADIENT ── -->
+    <section id="sec-gradient" class="section">
+        <div class="page-header">
+        <div>
+            <div class="page-title">CSS Gradient Generator</div>
+            <div class="page-subtitle">// copy the output directly into your stylesheet</div>
+        </div>
+        </div>
+        <div class="card section-inner">
+        <div class="control-row">
+            <div class="control-group">
+            <label>Type</label>
+            <select id="grad-type" onchange="updateGradient()">
+                <option>linear-gradient</option>
+                <option>radial-gradient</option>
+                <option>conic-gradient</option>
+            </select>
+            </div>
+            <div class="control-group">
+            <label>Direction (deg)</label>
+            <span class="range-val" id="grad-angle-val">135°</span>
+            <input type="range" id="grad-angle" min="0" max="360" value="135" oninput="updateGradient()">
+            </div>
+        </div>
+        <div id="gradient-stops">
+            <div class="gradient-stop-row">
+            <label style="min-width:50px;margin:0;">Stop 1</label>
+            <input type="color" value="#00e5ff" oninput="updateGradient()" class="grad-stop-color">
+            <input type="range" min="0" max="100" value="0" oninput="updateGradient()" class="grad-stop-pos" style="flex:1;">
+            </div>
+            <div class="gradient-stop-row">
+            <label style="min-width:50px;margin:0;">Stop 2</label>
+            <input type="color" value="#bf5af2" oninput="updateGradient()" class="grad-stop-color">
+            <input type="range" min="0" max="100" value="100" oninput="updateGradient()" class="grad-stop-pos" style="flex:1;">
+            </div>
+        </div>
+        <div class="flex-row mt-16" style="gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="addGradientStop()">+ Add Stop</button>
+            <button class="btn btn-ghost btn-sm" onclick="removeGradientStop()">− Remove Stop</button>
+        </div>
+        <div id="gradient-preview"></div>
+        <div id="gradient-code">
+            <span id="gradient-code-text" style="flex:1;"></span>
+            <button class="btn-copy" onclick="copyGradient()">Copy</button>
+        </div>
+        </div>
+    </section>
+    
+    <!-- ── BOX SHADOW ── -->
+    <section id="sec-shadow" class="section">
+        <div class="page-header">
+        <div>
+            <div class="page-title">Box Shadow Generator</div>
+            <div class="page-subtitle">// real-time shadow editing</div>
+        </div>
+        </div>
+        <div class="card section-inner">
+        <div id="shadow-preview"><div id="shadow-box"></div></div>
+        <div class="control-row">
+            <div class="control-group">
+            <label>H-Offset <span class="range-val" id="sh-x-val" style="float:right">0px</span></label>
+            <input type="range" id="sh-x" min="-60" max="60" value="0" oninput="updateShadow()">
+            </div>
+            <div class="control-group">
+            <label>V-Offset <span class="range-val" id="sh-y-val" style="float:right">10px</span></label>
+            <input type="range" id="sh-y" min="-60" max="60" value="10" oninput="updateShadow()">
+            </div>
+        </div>
+        <div class="control-row">
+            <div class="control-group">
+            <label>Blur <span class="range-val" id="sh-blur-val" style="float:right">30px</span></label>
+            <input type="range" id="sh-blur" min="0" max="100" value="30" oninput="updateShadow()">
+            </div>
+            <div class="control-group">
+            <label>Spread <span class="range-val" id="sh-spread-val" style="float:right">0px</span></label>
+            <input type="range" id="sh-spread" min="-30" max="30" value="0" oninput="updateShadow()">
+            </div>
+        </div>
+        <div class="control-row">
+            <div class="control-group">
+            <label>Color</label>
+            <input type="color" id="sh-color" value="#000000" oninput="updateShadow()">
+            </div>
+            <div class="control-group">
+            <label>Opacity <span class="range-val" id="sh-opacity-val" style="float:right">40%</span></label>
+            <input type="range" id="sh-opacity" min="0" max="100" value="40" oninput="updateShadow()">
+            </div>
+            <div class="control-group" style="display:flex;align-items:center;gap:8px;padding-top:20px;">
+            <input type="checkbox" id="sh-inset" onchange="updateShadow()">
+            <label for="sh-inset" style="text-transform:none;letter-spacing:0;font-size:13px;margin:0;">Inset</label>
+            </div>
+        </div>
+        <div id="shadow-code">
+            <span id="shadow-code-text" style="flex:1;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--accent);"></span>
+            <button class="btn-copy" onclick="copyShadow()">Copy</button>
+        </div>
+        </div>
+    </section>
+    
+    <!-- ── PASSWORD ── -->
+    <section id="sec-password" class="section">
+        <div class="page-header">
+        <div>
+            <div class="page-title">Password Generator</div>
+            <div class="page-subtitle">// cryptographically strong passwords</div>
+        </div>
+        </div>
+        <div class="card section-inner">
+        <div class="control-row">
+            <div class="control-group">
+            <label>Length <span class="range-val" id="pw-len-val" style="float:right">16</span></label>
+            <input type="range" id="pw-length" min="8" max="64" value="16" oninput="generatePassword()">
+            </div>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-item"><input type="checkbox" id="pw-upper" checked onchange="generatePassword()"> Uppercase A–Z</label>
+            <label class="checkbox-item"><input type="checkbox" id="pw-lower" checked onchange="generatePassword()"> Lowercase a–z</label>
+            <label class="checkbox-item"><input type="checkbox" id="pw-num" checked onchange="generatePassword()"> Numbers 0–9</label>
+            <label class="checkbox-item"><input type="checkbox" id="pw-sym" onchange="generatePassword()"> Symbols !@#…</label>
+            <label class="checkbox-item"><input type="checkbox" id="pw-noamb" onchange="generatePassword()"> Exclude ambiguous</label>
+        </div>
+        <div id="password-output">Click Generate</div>
+        <div class="strength-bar"><div class="strength-fill" id="pw-strength"></div></div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:6px;" id="pw-strength-label">Strength: –</div>
+        <div class="flex-row mt-16" style="gap:10px;">
+            <button class="btn btn-primary" onclick="generatePassword()">⟳ Generate</button>
+            <button class="btn-copy" onclick="copyPassword()" id="pw-copy-btn">Copy Password</button>
+        </div>
+        </div>
+    </section>
+    
+    <!-- ── PROMPT LIBRARY ── -->
+    <section id="sec-prompts" class="section">
+        <div class="page-header">
+        <div>
+            <div class="page-title">AI Prompt Library</div>
+            <div class="page-subtitle">// curated prompts for maximum output quality</div>
+        </div>
+        </div>
+        <div class="prompt-search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="prompt-search" placeholder="Search prompts…" oninput="filterPrompts()">
+        </div>
+        <div class="category-pills" id="prompt-pills"></div>
+        <div class="prompts-grid" id="prompts-grid"></div>
+    </section>
+    
+    <!-- ── SNIPPETS ── -->
+    <section id="sec-snippets" class="section">
+        <div class="page-header">
+        <div>
+            <div class="page-title">Code Snippets</div>
+            <div class="page-subtitle">// battle-tested patterns, ready to paste</div>
+        </div>
+        </div>
+        <div class="prompt-search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="snippet-search" placeholder="Search snippets…" oninput="filterSnippets()">
+        </div>
+        <div id="snippets-container"></div>
+    </section>
+    
+    <!-- ── FAVORITES ── -->
+    <section id="sec-favorites" class="section">
+        <div class="page-header">
+        <div>
+            <div class="page-title">Favorites</div>
+            <div class="page-subtitle">// your saved prompts & snippets</div>
+        </div>
+        </div>
+        <div id="favorites-grid"></div>
+    </section>
+    
+    </main>
+        
+    <!-- Toast -->
+    <div id="toast">✓ <span id="toast-msg">Copied!</span></div>
+    <script src="./script.js"></script>
+</body>
+</html>
